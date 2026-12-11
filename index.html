@@ -148,7 +148,7 @@ render();
     let { data, error } = await supabase.from('products').select('*');
    if (data) {
   console.log('Supabase Connected!', data);
-  let grid = document.getElementById('productGrid');
+  let grid = document.getElementById('products');
   if (grid) {
     grid.innerHTML = data.map(p => `
       <div class="product-card">
