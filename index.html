@@ -146,11 +146,22 @@ render();
 
   async function loadProducts() {
     let { data, error } = await supabase.from('products').select('*');
-    if (data) {
-      console.log('Supabase Connected!', data);
-    } else {
-      console.log(error);
-    }
+   if (data) {
+  console.log('Supabase Connected!', data);
+  let grid = document.getElementById('productGrid');
+  if (grid) {
+    grid.innerHTML = data.map(p => `
+      <div class="product-card">
+        <h3>${p.name}</h3>
+        <p>Rs ${p.price}</p>
+        <p>Stock: ${p.stock}</p>
+        <button>Add to Cart</button>
+      </div>
+    `).join('');
+  }
+} else {
+  console.log(error);
+}
   }
   loadProducts();
 </script>
